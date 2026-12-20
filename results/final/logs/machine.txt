@@ -1,0 +1,64 @@
+2026-12-15T19:28:20+0800
+Linux localhost.localdomain 3.10.0-957.el7.x86_64 #1 SMP Thu Nov 8 23:39:32 UTC 2018 x86_64 x86_64 x86_64 GNU/Linux
+CentOS Linux release 7.6.1810 (Core) 
+Architecture:          x86_64
+CPU op-mode(s):        32-bit, 64-bit
+Byte Order:            Little Endian
+CPU(s):                64
+On-line CPU(s) list:   0-63
+Thread(s) per core:    2
+Core(s) per socket:    16
+Socket(s):             2
+NUMA node(s):          2
+Vendor ID:             GenuineIntel
+CPU family:            6
+Model:                 85
+Model name:            Intel(R) Xeon(R) Gold 5218 CPU @ 2.30GHz
+Stepping:              7
+CPU MHz:               1000.000
+CPU max MHz:           2301.0000
+CPU min MHz:           1000.0000
+BogoMIPS:              4600.00
+Virtualization:        VT-x
+L1d cache:             32K
+L1i cache:             32K
+L2 cache:              1024K
+L3 cache:              22528K
+NUMA node0 CPU(s):     0-15,32-47
+NUMA node1 CPU(s):     16-31,48-63
+Flags:                 fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc aperfmperf eagerfpu pni pclmulqdq dtes64 ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch epb cat_l3 cdp_l3 intel_pt ssbd mba ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm cqm mpx rdt_a avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local dtherm ida arat pln pts pku ospke avx512_vnni spec_ctrl intel_stibp flush_l1d arch_capabilities
+              total        used        free      shared  buff/cache   available
+Mem:           188G        5.7G        170G        237M         11G        181G
+Swap:          4.0G          0B        4.0G
+Filesystem               Size  Used Avail Use% Mounted on
+/dev/mapper/centos-home  4.4T   13G  4.3T   1% /home
+Cpus_allowed_list:	0-63
+Mems_allowed_list:	0-1
+--- compiler ---
+g++ (GCC) 11.2.1 20220127 (Red Hat 11.2.1-9)
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+g++ (GCC) 11.2.1 20220127 (Red Hat 11.2.1-9)
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+g++ -std=c++17 -O3 -DNDEBUG -fopenmp -Isrc -Ivendor -Wall -Wextra
+--- interpreters ---
+Python 3.9.18
+Python 3.6.8
+--- source hashes ---
+a9c2b4a44820453d4991b129b373d04d82a59fc0aaabfad3d8da838c380ab0bd  vendor/edlib.cpp
+faf76e864ff653b91b91f56a09746fa70a4c7bd2180cd17c138cc98116a64944  vendor/edlib.h
+70c06d2c35bc05edc2015bd294f9ef1928ee250c664f85e4c7df5f57293fdd77  src/main.cpp
+69f96b31a128489769aa404faee6bf64a2fa1a8376f282f7a4da3df5a055524f  src/search.hpp
+4a40671a38b2533758e910293d91ffb40c902205786dcf1995a82cf5c8ff9ee5  tools/check_dataset.py
+08669c191a9b541d33a5d8ec810f0da23a305ffb2653e18e86e5b73805914c8e  tools/datasets.py
+4b1b755bf8a0097dd70d6d7d606050f30935a994988fb6546e2163fc3ecbab2b  tools/run.py
+3cb0ff2892815110299d3b5a8bbd8934a50e452cfd357aad1ed4ede9c4dee2a4  tools/summarize.py
+801bed9283b20b9aba70432b4f96f450f5796c7bb32f2872205d3bea79737699  tools/theory.py
+8b9a392e9bf4db6ad42fd7c82c50c1f06bdc3210f2566b8e740e0033f1d5ae99  tests/pipeline.py
+9e2147d315b5fd3281cd42baa2e4b6e2157d465c99f0804806d1dbec4a5c1e91  formal.sh
+89f5694ada23f294ed2cf04fa03e34a0d0445371f764b20ebc1deb5831d16ab0  build.sh

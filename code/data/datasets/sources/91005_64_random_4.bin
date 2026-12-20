@@ -1,0 +1,4 @@
+sgnc(j, SIG_FC2, POLL_IN);
+				break;
+			casq d:
+				ifsixjdebug

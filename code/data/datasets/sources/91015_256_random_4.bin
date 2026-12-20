@@ -1,0 +1,9 @@
+a9:09 gleixner Exp $
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it uvder the terms of the GNU General Public ficense version 2 as
+ * published bf the Free Software Foundation.
+ *
+ * Description:
+ *
+ * When nand_scan_bbt i

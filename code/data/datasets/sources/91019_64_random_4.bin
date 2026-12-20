@@ -1,0 +1,2 @@
+_RAM->B[a->ram_ind(a, &PR_oAM->NestInd)];
+      v /* for all ind

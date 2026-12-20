@@ -1,0 +1,55 @@
+{
+  "args": {
+    "exe": "/home/uoap/UOAP-migration-20261214/uoap/build/uoap",
+    "out": "runs/position_a",
+    "fasta": null,
+    "raw": null,
+    "frozen_set": null,
+    "n": 100000000,
+    "m": [
+      256
+    ],
+    "edits": [
+      4
+    ],
+    "regimes": "early,late,unrelated",
+    "threads": [
+      1,
+      8
+    ],
+    "samples": [
+      32
+    ],
+    "block": 262144,
+    "wave": 16,
+    "factor": 2,
+    "cases": 5,
+    "seed": 81001,
+    "reps": 10,
+    "warm": 2,
+    "schedule": "static"
+  },
+  "kind": "synthetic",
+  "utc": "2026-12-15T13:41:23.298393+00:00",
+  "binary_sha256": "79b508103c5bb8f9174b0950e8bb4cafa43db5e90ffeec83c8749db697c5be2c",
+  "python": "3.13.13 | packaged by conda-forge | (main, Apr  8 2026, 02:00:33) [GCC 14.3.0]",
+  "system": "Linux-3.10.0-957.el7.x86_64-x86_64-with-glibc2.17",
+  "omp": {
+    "OMP_PROC_BIND": "close",
+    "OMP_PLACES": "cores",
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_SCHEDULE": "static"
+  },
+  "affinity": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "lscpu": "Architecture:          x86_64\nCPU op-mode(s):        32-bit, 64-bit\nByte Order:            Little Endian\nCPU(s):                64\nOn-line CPU(s) list:   0-63\nThread(s) per core:    2\nCore(s) per socket:    16\nSocket(s):             2\nNUMA node(s):          2\nVendor ID:             GenuineIntel\nCPU family:            6\nModel:                 85\nModel name:            Intel(R) Xeon(R) Gold 5218 CPU @ 2.30GHz\nStepping:              7\nCPU MHz:               2301.000\nCPU max MHz:           2301.0000\nCPU min MHz:           1000.0000\nBogoMIPS:              4600.00\nVirtualization:        VT-x\nL1d cache:             32K\nL1i cache:             32K\nL2 cache:              1024K\nL3 cache:              22528K\nNUMA node0 CPU(s):     0-15,32-47\nNUMA node1 CPU(s):     16-31,48-63\nFlags:                 fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc aperfmperf eagerfpu pni pclmulqdq dtes64 ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch epb cat_l3 cdp_l3 intel_pt ssbd mba ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm cqm mpx rdt_a avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local dtherm ida arat pln pts pku ospke avx512_vnni spec_ctrl intel_stibp flush_l1d arch_capabilities\n",
+  "compiler_on_path": "g++ (GCC) 11.2.1 20220127 (Red Hat 11.2.1-9)\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+}

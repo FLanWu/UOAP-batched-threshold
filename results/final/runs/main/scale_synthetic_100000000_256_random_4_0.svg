@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="395">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial,sans-serif" font-size="14" fill="#24354b">
+<text x="36" y="32" font-size="19">synthetic   n=100000000   m=256   random   edits=4   S=0</text>
+<text x="32" y="60">Median self-speedup</text>
+<text x="291" y="380">Threads</text>
+<path d="M70 328.0 H595" stroke="#d8dce1"/><text x="20" y="332.0">0.00</text>
+<path d="M70 279.0 H595" stroke="#d8dce1"/><text x="20" y="283.0">1.70</text>
+<path d="M70 230.0 H595" stroke="#d8dce1"/><text x="20" y="234.0">3.40</text>
+<path d="M70 181.0 H595" stroke="#d8dce1"/><text x="20" y="185.0">5.10</text>
+<path d="M70 132.0 H595" stroke="#d8dce1"/><text x="20" y="136.0">6.80</text>
+<path d="M70 82.99999999999997 H595" stroke="#d8dce1"/><text x="20" y="86.99999999999997">8.50</text>
+<text x="75.0" y="351">1</text>
+<text x="238.33333333333334" y="351">2</text>
+<text x="401.6666666666667" y="351">4</text>
+<text x="565.0" y="351">8</text>
+<polyline points="80.0,299.16902618642433 243.33333333333334,271.6294510288026 406.6666666666667,216.3506645904495 570.0,104.84265704313873" fill="none" stroke="#18726f" stroke-width="2.2"/>
+<circle cx="80.0" cy="299.16902618642433" r="4" fill="#18726f"/>
+<circle cx="243.33333333333334" cy="271.6294510288026" r="4" fill="#18726f"/>
+<circle cx="406.6666666666667" cy="216.3506645904495" r="4" fill="#18726f"/>
+<circle cx="570.0" cy="104.84265704313873" r="4" fill="#18726f"/>
+<text fill="#18726f" x="640" y="104">B3</text>
+<polyline points="80.0,299.16902618642433 243.33333333333334,271.12115801308227 406.6666666666667,214.33484934889975 570.0,101.14814814814815" fill="none" stroke="#a7482c" stroke-width="2.2"/>
+<circle cx="80.0" cy="299.16902618642433" r="4" fill="#a7482c"/>
+<circle cx="243.33333333333334" cy="271.12115801308227" r="4" fill="#a7482c"/>
+<circle cx="406.6666666666667" cy="214.33484934889975" r="4" fill="#a7482c"/>
+<circle cx="570.0" cy="101.14814814814815" r="4" fill="#a7482c"/>
+<text fill="#a7482c" x="640" y="130">D</text>
+<polyline points="80.0,299.16902618642433 243.33333333333334,272.0537775461222 406.6666666666667,216.27381469787593 570.0,104.98600970087935" fill="none" stroke="#1e4194" stroke-width="2.2"/>
+<circle cx="80.0" cy="299.16902618642433" r="4" fill="#1e4194"/>
+<circle cx="243.33333333333334" cy="272.0537775461222" r="4" fill="#1e4194"/>
+<circle cx="406.6666666666667" cy="216.27381469787593" r="4" fill="#1e4194"/>
+<circle cx="570.0" cy="104.98600970087935" r="4" fill="#1e4194"/>
+<text fill="#1e4194" x="640" y="156">K</text>
+</g></svg>

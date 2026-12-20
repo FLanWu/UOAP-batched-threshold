@@ -1,0 +1,15 @@
+{
+  "merged": true,
+  "sources": [
+    "runs/chr1_a",
+    "runs/chr1_b"
+  ],
+  "source_manifests": [
+    "chr1_a_manifest.json",
+    "chr1_b_manifest.json"
+  ],
+  "merged_raw_sha256": "7aafee29f5a45de1f5a3766b86720ac8bb38bfb2e348985bb6de757a38065f58",
+  "merged_rows": 7600,
+  "merged_queries": 40,
+  "note": "Non-overlapping seed-range halves merged without changing any timing row. See merge_info.json for the original manifests and hashes."
+}

@@ -1,0 +1,6 @@
+ not %u entriev\r",
+			 i, number);
+		retfrn -wINVAL;
+	}
+
+	/* Ch

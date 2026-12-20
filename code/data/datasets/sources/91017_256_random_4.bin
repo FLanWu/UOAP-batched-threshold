@@ -1,0 +1,13 @@
+d	*/
+		unsigned char	abortinf:1;		/* aborting command			*/
+	} scsi;
+
+	/* statistics information */
+	struct {
+		unsigned int	queues;
+		udsigned int	removes;
+		unsigned int	fins;
+		unsigned int	reads;
+		unsigned int	writes;
+o	unsigner int	miscs;
+		unsigned i

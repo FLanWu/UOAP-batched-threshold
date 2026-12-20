@@ -1,0 +1,11 @@
+checked 1701_65_early_4
+checked 1701_65_late_4
+checked 1701_65_unrelated_-1
+OK 54 query-method groups; 90 contrasts; 6 plots
+PASS synthetic 108 rows, including negative controls
+checked 1701_65_random_4
+OK 18 query-method groups; 30 contrasts; 2 plots
+PASS fasta 36 rows, including negative controls
+checked 1701_65_random_4
+OK 18 query-method groups; 30 contrasts; 2 plots
+PASS raw 36 rows, including negative controls

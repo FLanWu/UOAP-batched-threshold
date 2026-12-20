@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""Generate the Markdown result tables for the UOAP server experiments.
+
+All values are read from the measured summary.csv / paired.csv / per_query.csv
+files. Missing runs are reported as unavailable rather than invented.
+"""
+import argparse
+import csv
+import hashlib
+import json
+import statistics
+from pathlib import Path
+
+
+def read_csv(path):
+    with Path(path).open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def file_sha(path):
+    h = hashlib.sha256()
+    with Path(path).open("rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+class Run:
+    def __init__(self, path):
+        self.path = Path(path)
+        self.summary = read_csv(self.path / "summary.csv")
+        self.paired = read_csv(self.path / "paired.csv")
+        self.perq = read_csv(self.path / "per_query.csv")
+        self.manifest = json.loads((self.path / "manifest.json").read_text(encoding="utf-8"))
+
+    def summary_row(self, n, m, regime, edits, S, method, threads):
+        for r in self.summary:
+            if (int(r["n"]), int(r["m"]), r["regime"], int(r["edits"]),
+                int(r["S_requested"]), r["method"], int(r["threads"])) == (
+                    n, m, regime, edits, S, method, threads):
+                return r
+        return None
+
+    def mem(self, n, m, regime, edits, S, method, threads):
+        vals = []
+        for r in self.perq:
+            if (int(r["n"]), int(r["m"]), r["regime"], int(r["edits"]),
+                int(r["S_requested"]), r["method"], int(r["threads"])) == (
+                    n, m, regime, edits, S, method, threads):
+                if r["max_rss_kib"]:
+                    vals.append(int(r["max_rss_kib"]) / 1024.0)
+        if not vals:
+            return None
+        return statistics.median(vals), max(vals)
+
+    def paired_row(self, n, m, regime, edits, S, ratio, threads):
+        for r in self.paired:
+            if (int(r["n"]), int(r["m"]), r["regime"], int(r["edits"]),
+                int(r["S_requested"]), r["ratio"], int(r["threads"])) == (
+                    n, m, regime, edits, S, ratio, threads):
+                return r
+        return None
+
+
+def fmt(x, nd=3):
+    return f"{float(x):.{nd}f}"
+
+
+def method_table(run, n, m, regime, edits, threads, specs, title):
+    print(f"\n**{title}**\n")
+    print("| 算法 | 线程 | S | 中位时间/ms | IQR/ms | 相对 B0 | 自身加速比 | 冗余率 | 峰值 RSS 中位数/MiB | RSS 最大值/MiB |")
+    print("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+    for method, th, S in specs:
+        r = run.summary_row(n, m, regime, edits, S, method, th)
+        if not r:
+            print(f"| {method} | {th} | {S} | — | — | — | — | — | — | — |")
+            continue
+        mem = run.mem(n, m, regime, edits, S, method, th)
+        rss_med = fmt(mem[0], 1) if mem else "—"
+        rss_max = fmt(mem[1], 1) if mem else "—"
+        iqr = float(r["p75_ms"]) - float(r["p25_ms"])
+        print(
+            f"| {method} | {th} | {S} | {fmt(r['median_ms'])} | {fmt(iqr)} | "
+            f"{fmt(r['vs_B0'])} | {fmt(r['self_speedup'])} | {fmt(r['redundancy'], 6)} | "
+            f"{rss_med} | {rss_max} |"
+        )
+
+
+def paired_table(run, n, m, regime, edits, S, threads, ratios, title):
+    print(f"\n**{title}**\n")
+    print("| 配对 | 查询数 | 中位比值 | p25 | p75 | 95% 区间 | 扫描量节省 |")
+    print("|---|---:|---:|---:|---:|---|---:|")
+    for ratio in ratios:
+        r = run.paired_row(n, m, regime, edits, S, ratio, threads)
+        if not r:
+            print(f"| {ratio} | — | — | — | — | — | — |")
+            continue
+        ci = f"[{fmt(r['lo95'])}, {fmt(r['hi95'])}]" if r["lo95"] else "—"
+        print(
+            f"| {ratio} | {r['queries']} | {fmt(r['median'])} | {fmt(r['p25'])} | "
+            f"{fmt(r['p75'])} | {ci} | {fmt(r['median_scan_saving'], 6)} |"
+        )
+
+
+def thread_table(run, n, m, regime, edits, S, title):
+    print(f"\n**{title}**\n")
+    print("| 算法 | 线程 | 中位时间/ms | 自身加速比 | 并行效率 |")
+    print("|---|---:|---:|---:|---:|")
+    for method in ("B2", "B3", "K", "D"):
+        for r in sorted(
+            (x for x in run.summary
+             if int(x["n"]) == n and int(x["m"]) == m and x["regime"] == regime
+             and int(x["edits"]) == edits and int(x["S_requested"]) == S and x["method"] == method),
+            key=lambda x: int(x["threads"]),
+        ):
+            print(
+                f"| {method} | {r['threads']} | {fmt(r['median_ms'])} | "
+                f"{fmt(r['self_speedup'])} | {fmt(r['efficiency'])} |"
+            )
+
+
+def run_inventory(run, name):
+    rows = read_csv(run.path / "raw.csv")
+    by_q = {}
+    for r in rows:
+        by_q.setdefault(r["query"], []).append((r["d"], r["end"], r["start"]))
+    mismatches = sum(1 for v in by_q.values() if len(set(v)) != 1)
+    configs = {}
+    for r in rows:
+        configs.setdefault(r["query"], set()).add((r["method"], r["threads"], r["S_requested"]))
+    comp = (run.path / "COMPLETE").read_text(encoding="ascii").strip()
+    ok = comp == file_sha(run.path / "raw.csv")
+    print(f"| {name} | {len(by_q)} | {len(rows)} | {sorted(set(len(v) for v in configs.values()))} | "
+          f"{mismatches} | {'OK' if ok else 'MISMATCH'} |")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", type=Path, required=True)
+    ap.add_argument("--out", type=Path)
+    a = ap.parse_args()
+    root = a.root
+    available = {p.name: p for p in root.iterdir() if p.is_dir() and (p / "summary.csv").exists()}
+    out_lines = []
+    import contextlib
+    import io
+
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        print("# UOAP 服务器实验结果表\n")
+        print("## 运行清单与完整性\n")
+        print("| 运行 | 查询数 | 原始行数 | 每查询配置数 | 方法答案不一致查询数 | raw/COMPLETE |")
+        print("|---|---:|---:|---|---:|---|")
+        for name in ("main", "chr1", "sources", "position", "pilot_frozen"):
+            if name in available:
+                run_inventory(Run(available[name]), name)
+        print("")
+
+        for name, n, m, extras in [
+            ("main", 100_000_000, (64, 256), None),
+            ("chr1", 100_000_000, (64, 256), None),
+            ("sources", 100_000_000, (64, 256), None),
+        ]:
+            if name not in available:
+                continue
+            run = Run(available[name])
+            print(f"\n## {name}\n")
+            for mm in m:
+                print(f"\n### m={mm}, threads=8, S=32\n")
+                specs = [("M", 1, 0), ("B0", 1, 0), ("B1", 1, 32), ("B2", 8, 32),
+                         ("B3", 8, 32), ("K", 8, 32), ("D", 8, 32)]
+                method_table(run, n, mm, "random", 4, 8, specs, f"{name} m={mm} 各算法")
+                paired_table(
+                    run, n, mm, "random", 4, 32, 8,
+                    ["B3_over_D", "K_over_D", "B3_over_K", "B2_over_B3",
+                     "D0_over_D", "B1_over_D", "B0_over_D", "M_over_D"],
+                    f"{name} m={mm} 配对比较",
+                )
+                if name == "main":
+                    paired_table(
+                        run, n, mm, "random", 4, 0, 8,
+                        ["B3_over_D", "K_over_D"], f"main m={mm} 零采样配对比较",
+                    )
+            if name == "main":
+                for mm in (64, 256):
+                    thread_table(run, n, mm, "random", 4, 32, f"main m={mm} 线程扩展")
+
+        if "position" in available:
+            run = Run(available["position"])
+            print("\n## position（位置实验）\n")
+            for regime, edits in (("early", 4), ("late", 4), ("unrelated", -1)):
+                specs = [("B0", 1, 0), ("M", 1, 0), ("B1", 1, 32),
+                         ("B2", 8, 32), ("B3", 8, 32), ("K", 8, 32), ("D", 8, 32)]
+                method_table(run, 100_000_000, 256, regime, edits, 8, specs,
+                             f"position regime={regime} m=256 threads=8 S=32")
+                paired_table(run, 100_000_000, 256, regime, edits, 32, 8,
+                             ["B3_over_D", "K_over_D", "B3_over_K"], f"position regime={regime} 配对")
+        print("\n## block/wave 消融\n")
+        print("| 运行 | block | wave | B3/ms | K/ms | D/ms | B3/D | K/D |")
+        print("|---|---:|---:|---:|---:|---:|---:|---:|")
+        def ablation_key(p):
+            try:
+                manifest = json.loads((p / "manifest.json").read_text(encoding="utf-8"))
+                args = manifest.get("args", {})
+                return (int(args.get("block", 10**18)), int(args.get("wave", 10**18)), p.name)
+            except Exception:
+                return (10**18, 10**18, p.name)
+
+        for p in sorted(root.glob("ablation_*"), key=ablation_key):
+            if not (p / "summary.csv").exists():
+                continue
+            run = Run(p)
+            args = run.manifest.get("args", {})
+            b3 = run.summary_row(100_000_000, 256, "random", 4, 32, "B3", 8)
+            k = run.summary_row(100_000_000, 256, "random", 4, 32, "K", 8)
+            d = run.summary_row(100_000_000, 256, "random", 4, 32, "D", 8)
+            b3d = run.paired_row(100_000_000, 256, "random", 4, 32, "B3_over_D", 8)
+            kd = run.paired_row(100_000_000, 256, "random", 4, 32, "K_over_D", 8)
+            if not all((b3, k, d, b3d, kd)):
+                continue
+            print(f"| {p.name} | {args.get('block')} | {args.get('wave')} | {fmt(b3['median_ms'])} | "
+                  f"{fmt(k['median_ms'])} | {fmt(d['median_ms'])} | {fmt(b3d['median'])} | {fmt(kd['median'])} |")
+
+    text = buf.getvalue() + "\n"
+    if a.out:
+        a.out.write_text(text, encoding="utf-8")
+    else:
+        print(text)
+
+
+if __name__ == "__main__":
+    main()

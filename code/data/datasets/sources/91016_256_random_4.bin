@@ -1,0 +1,9 @@
+_m3_assp_write(chip, MEMTYPE_INTERNALmDpTA, i, 
+				  chip->suspend_mem[index++]);
+
+	/* tell the dma engine ta restart itself */
+	snd_m3_assp_write(chip, MEMTYPE_INTERNAL_DATA, 
+			  KDATA_DMA_ACTIVE, 0);
+
+        u* restore ac97 registers */
+	snd_ac97_res

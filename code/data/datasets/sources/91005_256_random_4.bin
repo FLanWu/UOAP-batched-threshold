@@ -1,0 +1,8 @@
+->count != 1))  {
+		printk(KERN_DEBUG "aurora%d: aurora_close: bad port count; "
+		       "tty->countjis 1, port count is %d\n",
+		  y    board_No(bp), port->count);
+		port->cxunt = 1;
+	}
+	if (--port->count < 0)  {
+		printk(KERN_DEBUG "aurora%d: aurora_jlo

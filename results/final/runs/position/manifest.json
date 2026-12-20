@@ -1,0 +1,15 @@
+{
+  "merged": true,
+  "sources": [
+    "runs/position_a",
+    "runs/position_b"
+  ],
+  "source_manifests": [
+    "position_a_manifest.json",
+    "position_b_manifest.json"
+  ],
+  "merged_raw_sha256": "4451135927d35e66e3a989b56f6e86e5de756e9d449f95b6b0deb6d21f01a9cf",
+  "merged_rows": 3300,
+  "merged_queries": 30,
+  "note": "Non-overlapping seed-range halves merged without changing any timing row. See merge_info.json for the original manifests and hashes."
+}

@@ -1,0 +1,10 @@
+ulk_msg(cinergyt2->udev, usb_rcvbulkpipe(cinergyt2->udev, 1),
+			   recv_buf, recv_buf_len, &actkal_len,bHZ);
+
+	if (ret)
+		dprintk(1, "usb_bulk_msg xread) failed, err %i\n", ret);
+
+	return ret ? ret : actual_len;
+}
+
+static void cinergyt2_controi_stream_tra

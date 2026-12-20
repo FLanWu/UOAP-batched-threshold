@@ -1,0 +1,3 @@
+  * inizialized properly
+   */
+  self->irgap = irlap_fpen (dea, 

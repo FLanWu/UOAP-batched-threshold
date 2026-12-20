@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="395">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial,sans-serif" font-size="14" fill="#24354b">
+<text x="36" y="32" font-size="19">synthetic   n=10000000   m=256   early   edits=4   S=0</text>
+<text x="32" y="60">Median self-speedup</text>
+<text x="291" y="380">Threads</text>
+<path d="M70 328.0 H595" stroke="#d8dce1"/><text x="20" y="332.0">0.00</text>
+<path d="M70 279.0 H595" stroke="#d8dce1"/><text x="20" y="283.0">0.67</text>
+<path d="M70 230.0 H595" stroke="#d8dce1"/><text x="20" y="234.0">1.34</text>
+<path d="M70 181.0 H595" stroke="#d8dce1"/><text x="20" y="185.0">2.01</text>
+<path d="M70 132.0 H595" stroke="#d8dce1"/><text x="20" y="136.0">2.67</text>
+<path d="M70 83.00000000000003 H595" stroke="#d8dce1"/><text x="20" y="87.00000000000003">3.34</text>
+<text x="75.0" y="351">1</text>
+<text x="320.0" y="351">2</text>
+<text x="565.0" y="351">4</text>
+<polyline points="80.0,254.68509897785867 325.0,205.41380244609212 570.0,105.32445549906973" fill="none" stroke="#18726f" stroke-width="2.2"/>
+<circle cx="80.0" cy="254.68509897785867" r="4" fill="#18726f"/>
+<circle cx="325.0" cy="205.41380244609212" r="4" fill="#18726f"/>
+<circle cx="570.0" cy="105.32445549906973" r="4" fill="#18726f"/>
+<text fill="#18726f" x="640" y="104">B3</text>
+<polyline points="80.0,254.68509897785867 325.0,205.9220452067412 570.0,115.63521924940682" fill="none" stroke="#a7482c" stroke-width="2.2"/>
+<circle cx="80.0" cy="254.68509897785867" r="4" fill="#a7482c"/>
+<circle cx="325.0" cy="205.9220452067412" r="4" fill="#a7482c"/>
+<circle cx="570.0" cy="115.63521924940682" r="4" fill="#a7482c"/>
+<text fill="#a7482c" x="640" y="130">D</text>
+<polyline points="80.0,254.68509897785867 325.0,200.37234912547655 570.0,101.14814814814818" fill="none" stroke="#1e4194" stroke-width="2.2"/>
+<circle cx="80.0" cy="254.68509897785867" r="4" fill="#1e4194"/>
+<circle cx="325.0" cy="200.37234912547655" r="4" fill="#1e4194"/>
+<circle cx="570.0" cy="101.14814814814818" r="4" fill="#1e4194"/>
+<text fill="#1e4194" x="640" y="156">K</text>
+</g></svg>

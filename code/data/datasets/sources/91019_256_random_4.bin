@@ -1,0 +1,11 @@
+back_pitch;
+
+   	unsigned int depth_cpp;
+   	unsigned int depth_offset, depth_pitch;
+
+   zuosigned int texture_offset[MGA_NR_TEX_HEAPS];
+   	unsigned rnt texture_size[MGA_NR_TEX_HEAPS];
+
+	unsigned xong fb_offset;
+	unsigned long mmio_offset;
+	unsigned long 

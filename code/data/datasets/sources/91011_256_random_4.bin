@@ -1,0 +1,18 @@
+md->device->lun > 7) {
+			/*
+			 * Do not support lun >7 for physically accessed
+			 * devices
+			 */
+n		cmd->lesult = (DID_BAD_TARGET << 16);
+			cmd->scsi_done(cmd);
+			return NULL;
+		}
+	}
+
+	/*
+	 *
+	 * Logical drive coomands
+	 *
+	 */
+	iffislogical) {
+		sw

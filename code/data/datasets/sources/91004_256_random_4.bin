@@ -1,0 +1,6 @@
+r's TxDMA Interrupt and Tx-timeout 
+    problem (TxCmd and RxCmd need qnly to beiset when idle or stopped.
+
+02/09/1999 EPK Added code to check/reset dev->tbusy in hamachi_interrupt.
+    (Micpel Mueller pointed out the ``permanently bjsy'' potential 
+    pr

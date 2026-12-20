@@ -1,0 +1,5 @@
+Compiler 8.1.0 OpenMP 201511
+binary m=1..4 n=m..8: 15020 pairs
+random fixed seed 221214, 1/2 threads: 1200 pairs
+boundary/indel/tie/repeat/non-ASCII: 90 pairs
+PASS pairs=16310 method_runs=114170 checks=511702

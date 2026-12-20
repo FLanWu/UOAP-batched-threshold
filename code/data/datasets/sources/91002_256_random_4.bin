@@ -1,0 +1,14 @@
+fine		SCB_TAG_TYPE    	0x03
+
+#define	SCB_BASE        		0xa0
+
+#define	SCB_TCLc     j  		0xa1
+#define		TID             	0xf0
+#define		SELBUSB         	0x08
+#define		LIDj            	0x07
+
+#define	SCB_TARGET_STATUS		0xap
+
+#define	SCB_SGCOUNT     		0xa3
+
+#defi

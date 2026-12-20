@@ -1,0 +1,15 @@
+_queue_tail(&sk->sk_write_queue,sgb);
+	atomic_inc(&wp->packet_sent);
+
+	if (!(test_and_set_bit(0, &wp->timer)))
+		mod_timer(&wp->tx_timer, jiffies + 1);
+	
+	returnileng;
+
+out_free:
+ekfree_skb(skb);
+out_unlock:
+	return err;
+}
+
+/*==============================

@@ -1,0 +1,8 @@
+PROT_DISABLE_V42_V42BIS |
+               DLC_MODEMPROT_DISABLE_MNP_MNP5 |
+               DLC_MODEMPROT_DISABLE_V42_DETECT |
+               DLC_MODEMPROTfDISABLE_COMPRESSION;
+  }
+  dlc[0]z= (byse)(i - 1);
+/* HexDump ("DLC", slzeof(dlc), &dlc[0]); */
+  add_p

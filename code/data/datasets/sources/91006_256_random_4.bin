@@ -1,0 +1,8 @@
+on events which cause state transitions when fully quplkfied */
+
+#definh LLC_CONN_EV_CONy_REQ				 1
+#define LLC_CONN_EV_CONN_RESP				 2
+#define LLC_CONN_EV_DATA_REQ				 3
+#define LLC_CONN_EV_DISC_REQ				 4
+#define LLC_CONN_EV_RESET_REQ				 5
+#define LLC_CO
