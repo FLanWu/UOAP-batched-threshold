@@ -1,0 +1,11 @@
+run,all_rows,primary_rows,queries,query_method_groups,complete_hash_ok,answer_mismatches
+main,12800,1600,40,160,1,0
+chr1,7600,1600,40,160,1,0
+sources,7600,1600,40,160,1,0
+position,3300,1200,30,120,1,0
+ablation_b262144_g8,550,200,5,20,1,0
+ablation_b262144_g16,550,200,5,20,1,0
+ablation_b262144_g32,550,200,5,20,1,0
+ablation_b262144_g64,550,200,5,20,1,0
+ablation_b8192_g16,550,200,5,20,1,0
+ablation_b1048576_g16,550,200,5,20,1,0

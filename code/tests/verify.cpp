@@ -132,6 +132,64 @@ int main() try {
     one(string(256,'B'),string(4099,'X'),c);
     one(string(256,'A'),string(4099,'A'),c);
     std::cout<<"boundary/indel/tie/repeat/non-ASCII: "<<cases-before<<" pairs\n";
+    // Dedicated partial-tail / non-divisible block-step cases (revision 2026-12-22).
+    auto before_partial=cases;
+    long long partial_single=0, partial_exact=0, partial_nondiv=0, partial_sampled=0;
+    auto rand_text=[&](int len, unsigned s){
+        string out(len,'A'); unsigned x=s;
+        for(char& ch:out){ x=x*1664525u+1013904223u; ch="ACGT"[(x>>24)&3]; }
+        return out;
+    };
+    c.samples=0; c.factor=2; c.threads=2;
+    // (a) n < B: a single truncated block.
+    for(int m : {1,2,3,4,8,16}){
+        c.block=2*m+16;
+        for(int n=m; n<c.block; ++n){
+            string p=rand_text(m,unsigned(1000+m*101+n));
+            string t=rand_text(n,unsigned(2000+m*101+n));
+            c.wave=1+(n%3);
+            one(p,t,c);
+            string planted=rand_text(n,unsigned(3000+m*101+n));
+            planted.replace((n-m)/2,m,p);
+            one(p,planted,c);
+            partial_single+=2;
+        }
+    }
+    // (b) n >= B with U=m and step=7: exact and non-divisible tail lengths.
+    for(int m : {2,3,4,8,16,32}){
+        c.block=2*m+6; // overlap=2m-1, step=7
+        int q=0;
+        for(int base : {0,1,2,5,10}) for(int r : {0,1,2,3,6}){
+            int n=c.block+base*7+r;
+            string p=rand_text(m,unsigned(4000+m*101+n));
+            string t=rand_text(n,unsigned(5000+m*101+n));
+            c.wave=1+(q%5); ++q;
+            one(p,t,c);
+            string planted=rand_text(n,unsigned(6000+m*101+n));
+            planted.replace(n-m,m,p);
+            one(p,planted,c);
+            if(r==0) partial_exact+=2; else partial_nondiv+=2;
+        }
+    }
+    // (c) sampled U (samples=1) changes the step and therefore the tail.
+    for(int m : {4,16,64}){
+        c.block=2*m+6; c.samples=1; c.factor=2;
+        for(int i=0;i<21;++i){
+            int n=c.block+i*3+(i%2);
+            string p=rand_text(m,unsigned(7000+m*101+n));
+            string t=rand_text(n,unsigned(8000+m*101+n));
+            c.wave=1+(i%4);
+            one(p,t,c);
+            string planted=rand_text(n,unsigned(9000+m*101+n));
+            planted.replace(n-m,m,p);
+            one(p,planted,c);
+            partial_sampled+=2;
+        }
+    }
+    std::cout<<"partial-tail tests (all PASS): total "<<(cases-before_partial)
+             <<" pairs; n<B="<<partial_single<<", n>=B exact="<<partial_exact
+             <<", n>=B non-divisible="<<partial_nondiv
+             <<", sampled-tail="<<partial_sampled<<"\n";
     require(hw("AAAA","CCCC",2).d==Inf,"threshold miss");
     require(hw("ABCD","ABXCD",1).d==1,"insertion");
     require(hw("ABCD","ACD",1).d==1,"deletion");

@@ -1,0 +1,13 @@
+{
+  "queries": 5,
+  "answer_mismatches": 0,
+  "all_ks_identical_K_D": true,
+  "last_block_fraction_range": [
+    0.861663818359375,
+    0.867462158203125
+  ],
+  "last_block_bytes_range": [
+    225880,
+    227400
+  ]
+}

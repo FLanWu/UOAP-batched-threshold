@@ -2,4 +2,5 @@ Compiler 11.2.1 20220127 (Red Hat 11.2.1-9) OpenMP 201511
 binary m=1..4 n=m..8: 15020 pairs
 random fixed seed 221214, 1/2 threads: 1200 pairs
 boundary/indel/tie/repeat/non-ASCII: 90 pairs
-PASS pairs=16310 method_runs=114170 checks=511702
+partial-tail tests (all PASS): total 686 pairs; n<B=260, n>=B exact=60, n>=B non-divisible=240, sampled-tail=126
+PASS pairs=16996 method_runs=118972 checks=534407

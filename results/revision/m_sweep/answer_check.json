@@ -1,0 +1,11 @@
+{
+  "queries": 40,
+  "expected_queries": 40,
+  "method_rows": 1240,
+  "expected_rows": 1240,
+  "answer_mismatches": 0,
+  "all_answers_equal_across_METHODS_and_B0": true,
+  "all_ks_identical_between_K_and_D": true,
+  "raw_sha256": "a7c1336c1d0b011487839496a3cd2ea6afd7c9f7c0b86e5b59ba0c5ac440856d",
+  "utc": "2026-12-22T14:59:00.266382+00:00"
+}

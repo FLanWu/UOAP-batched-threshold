@@ -1,0 +1,8 @@
+START 2026-12-22T22:50:44+0800
+Compiler 11.2.1 20220127 (Red Hat 11.2.1-9) OpenMP 201511
+binary m=1..4 n=m..8: 15020 pairs
+random fixed seed 221214, 1/2 threads: 1200 pairs
+boundary/indel/tie/repeat/non-ASCII: 90 pairs
+partial-tail tests (all PASS): total 686 pairs; n<B=260, n>=B exact=60, n>=B non-divisible=240, sampled-tail=126
+PASS pairs=16996 method_runs=118972 checks=534407
+END 2026-12-22T22:50:51+0800

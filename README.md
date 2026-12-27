@@ -8,7 +8,8 @@ This repository contains the implementation, query and answer data, timing recor
 code/                  C++17/OpenMP implementation, Edlib sources, tools and tests
 code/data/             Query sets, answers, dataset notes and small generated inputs
 results/final/         Raw timings, summaries, paired ratios, manifests and logs
-scripts/               Analysis and run-verification scripts
+results/revision/      Revision additions: m sweep, partial-tail tests, traces and statistics
+scripts/               Analysis and run-verification scripts; revision scripts in scripts/revision/
 ```
 
 No server login name, password, private key, or local monitoring script is included.
@@ -22,9 +23,13 @@ No server login name, password, private key, or local monitoring script is inclu
 - chr1 and sources: B3/D = 1.437 and 1.541; early-position queries: 2.139.
 - At \(m=64\): no gain (B3/D = B3/K = 0.999).
 - Block/batch ablation: \(G=64\) gives B3/D = 1.243; a 1 MiB block gives 1.241.
-- Verification: 16,310 inputs, 114,170 method calls, 511,702 checks; PASS.
+- Verification: 16,996 inputs, 118,972 method calls, 534,407 checks, including 686 partial-tail/non-divisible cases; PASS.
+- Pattern-length sweep (10 seeds, 8 threads, S=32): B3/D mean 0.999 at m=64; 1.277 at m=128, 1.371 at m=256, and 1.541 at m=512.
+- Thread scaling (5 seeds, G=16 for 8/16 threads and G=32 for 32 threads): 16 threads give 1.99x over 8 threads; 32 threads give 3.25x (B3) and about 3.9x (K/D).
+- Active-word instrumentation (5 queries, 1 thread): B3/K median active 64-bit word ratio 1.52 (range 1.06--2.91); K/D 1.0001.
+- Large clipped-tail run (n=99,700,000, 5 seeds): final blocks 225,880--227,400 bytes (86--87% of B), zero answer mismatches, median B3/D=1.374 and K/D=1.021.
 
-The exact tables and per-query records are in `results/final/result_tables.md` and `results/final/runs/`.
+The exact tables and per-query records are in `results/final/result_tables.md` and `results/final/runs/`. Revision experiments (partial-tail tests, pattern-length sweep, batch traces, and query-level statistics) are documented in `results/revision/`; the sweep manifest and `answer_check.json` record its parameters and zero-mismatch verification.
 
 ## Data and large files
 

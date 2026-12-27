@@ -1,0 +1,7 @@
+{
+  "queries": 5,
+  "answer_mismatches": 0,
+  "active_B3_ge_K_all": true,
+  "active_K_ge_D_all": true,
+  "ks_K_eq_D_all": true
+}
