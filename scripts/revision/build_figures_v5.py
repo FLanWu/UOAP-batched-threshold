@@ -140,10 +140,10 @@ def fig_paired_distributions():
     selectors = [
         ("Main", "synthetic-main", "256", "262144", "16"),
         ("chr1", "chr1", "256", "262144", "16"),
-        ("src", "sources", "256", "262144", "16"),
+        ("sources", "sources", "256", "262144", "16"),
         ("Early", "position-early", "256", "262144", "16"),
         ("Late", "position-late", "256", "262144", "16"),
-        ("Unrel", "position-unrelated", "256", "262144", "16"),
+        ("unrelated", "position-unrelated", "256", "262144", "16"),
     ]
     fig, axes = plt.subplots(1, 2, figsize=(W_IN, 2.05))
     groups, labels = [], []
@@ -164,11 +164,13 @@ def fig_paired_distributions():
     axes[0].set_ylabel("Per-query B3/D ratio")
     axes[0].set_title("Real corpora and positions")
     axes[0].tick_params(axis="x", rotation=45, labelsize=8, length=2.5, pad=1)
+    for lab in axes[0].get_xticklabels():
+        lab.set_ha("right")
     axes[0].grid(axis="y", color="#e5e5e5", lw=0.5)
 
-    abl = [("G8", "262144", "8"), ("G16", "262144", "16"),
-           ("G32", "262144", "32"), ("G64", "262144", "64"),
-           ("8KiB", "8192", "16"), ("1MiB", "1048576", "16")]
+    abl = [("G=8", "262144", "8"), ("G=16", "262144", "16"),
+           ("G=32", "262144", "32"), ("G=64", "262144", "64"),
+           ("8 KiB", "8192", "16"), ("1 MiB", "1048576", "16")]
     groups, labels = [], []
     for label, B, G in abl:
         vals = [float(r["ratio_B3_D"]) for r in rows
@@ -186,6 +188,8 @@ def fig_paired_distributions():
     axes[1].set_ylabel("Per-query B3/D ratio")
     axes[1].set_title("Block/batch ablations")
     axes[1].tick_params(axis="x", rotation=45, labelsize=8, length=2.5, pad=1)
+    for lab in axes[1].get_xticklabels():
+        lab.set_ha("right")
     axes[1].grid(axis="y", color="#e5e5e5", lw=0.5)
     fig.tight_layout(pad=0.25, w_pad=0.5)
     save(fig, "fig_rev_paired_distributions")
